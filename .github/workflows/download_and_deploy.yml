@@ -89,7 +89,7 @@ jobs:
       - name: Extract DirectML
         shell: bash
         run: |
-          unzip -d ext_directml microsoft.ai.directml.${{ matrix.directml_version }}.nupkg
+          7z x -oext_directml microsoft.ai.directml.${{ matrix.directml_version }}.nupkg
           cp -v "ext_directml/bin/${{ matrix.platform }}/DirectML.dll" "artifact/${{ env.ASSET_NAME }}"
           cp -v "ext_directml/LICENSE.txt" "artifact/${{ env.ASSET_NAME }}/DirectML_LICENSE.txt"
       - name: Upload DirectML
